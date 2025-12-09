@@ -1,0 +1,113 @@
+---
+title: Getting Started with IndiaLends
+description: A step-by-step guide to signing up, verifying your identity, and exploring your first financial product on the platform.
+---
+
+## Overview
+
+IndiaLends empowers you to access credit reports, compare loans, and discover personalized financial products from top lenders. Follow these steps to create an account, verify your identity, check your credit score, and browse initial offers. The process takes under 10 minutes and unlocks instant approvals and competitive rates for over `50 million` customers.
+
+<Callout kind="tip">
+  Use a strong password and enable two-factor authentication (2FA) during signup for added security.
+</Callout>
+
+## Create Your Account
+
+Sign up on the IndiaLends platform using your preferred method.
+
+<Tabs>
+  <Tab title="Web Browser" icon="globe">
+    Visit [indialends.com](https://www.indialends.com) and click **Sign Up**.
+    
+    1. Enter your mobile number and email.
+    2. Receive an OTP and verify.
+    3. Set your password.
+  </Tab>
+  <Tab title="Android App" icon="phone">
+    Download from Google Play Store.
+    
+    1. Open the app and tap **Register**.
+    2. Input phone number for OTP verification.
+    3. Complete profile setup.
+  </Tab>
+  <Tab title="iOS App" icon="apple">
+    Get the app from App Store.
+    
+    1. Launch and select **Create Account**.
+    2. Verify via email or phone OTP.
+    3. Agree to terms and proceed.
+  </Tab>
+</Tabs>
+
+## Verify Your Identity
+
+Complete KYC to unlock full features like credit score access.
+
+<Steps>
+  <Step title="Upload Documents" icon="upload">
+    Prepare Aadhaar card, PAN, and bank statement.
+    
+    Navigate to **Profile > Verify Identity** and upload scans.
+  </Step>
+  <Step title="Video Verification" icon="video">
+    Schedule a quick video KYC call (2-3 minutes).
+    
+    Use the in-app camera for live selfie and document check.
+  </Step>
+  <Step title="Approval" icon="check-circle">
+    Receive instant approval notification.
+    
+    Status updates in under `5 minutes` for `>90%` cases.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Verified users get personalized loan offers with rates starting at `9.99%` p.a.
+</Callout>
+
+## Access Your Credit Score
+
+Once verified, view your CIBIL score and report.
+
+1. Go to **Dashboard > Credit Score**.
+2. Click **Check Now** – free monthly access.
+3. Review score (`300-900` scale), factors, and improvement tips.
+
+```javascript
+// Example: Integrate credit score API (for partners)
+const response = await fetch('https://api.indialends.com/v1/credit/score', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ mobile: '9876543210' })
+});
+const data = await response.json();
+console.log(data.score); // e.g., 745
+```
+
+## Browse Initial Offers
+
+Explore tailored products based on your profile.
+
+<Columns cols={3}>
+  <Card title="Personal Loans" icon="dollar-sign" href="/loans/personal">
+    Up to ₹50 lakhs, `10.5%-24%` interest.
+  </Card>
+  <Card title="Credit Cards" icon="credit-card" href="/cards">
+    Zero fees, `5%` cashback offers.
+  </Card>
+  <Card title="Digital Gold" icon="gold" href="/gold">
+    Buy gold from ₹10, instant liquidity.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  **OTP not received?**
+  - Check network and spam folder.
+  - Resend after `60 seconds`.
+  
+  **KYC failed?**
+  - Ensure documents are clear and valid.
+  - Retry or contact support@indialends.com.
+</Expandable>
+
+Ready to apply? Select an offer and complete in `2 minutes` with e-sign.

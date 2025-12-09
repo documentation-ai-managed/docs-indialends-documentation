@@ -1,0 +1,142 @@
+---
+title: Changelog
+description: Track updates, new features, and improvements to the IndiaLends platform over time.
+---
+
+## Stay Updated
+
+You receive notifications about platform updates through your dashboard and email subscriptions. Review changes here to ensure your integrations remain compatible.
+
+<Columns cols={3}>
+  <Card title="New Features" icon="star" href="/docs/features">
+    Discover the latest tools for credit checks and loan comparisons.
+  </Card>
+  <Card title="API Changes" icon="code" href="/docs/api/changelog">
+    See endpoint updates and migration guides.
+  </Card>
+  <Card title="Bug Fixes" icon="bug" href="/docs/support">
+    Resolve common issues with our fixes.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Each release includes semantic versioning. Review `tags` like `breaking` for required updates.
+</Callout>
+
+## Recent Releases
+
+Stay current with these key updates to IndiaLends services.
+
+<Update label="2024-10-15" description="v2.5.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added Digital Gold investments with instant purchase via `/api/v2/gold/buy`.
+- Introduced personalized lender recommendations in the loan comparison dashboard.
+
+## Improvements
+
+- Enhanced credit score checks with real-time CIBIL integration, reducing latency by `>30%`.
+- Upgraded UI for mobile responsiveness on loan application forms.
+
+## Bug Fixes
+
+- Fixed intermittent failures in personal loan eligibility API (`/api/v2/loans/eligibility`).
+- Resolved credit card offer caching issues during peak hours.
+
+</Update>
+
+<Update label="2024-09-20" description="v2.4.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched credit card EMI calculator with dynamic interest rate simulations.
+- Added bulk credit report downloads for partners via `/api/v2/reports/bulk`.
+
+## Bug Fixes
+
+- Corrected loan comparison sorting by APR in the marketplace UI.
+- Patched security vulnerability in token refresh endpoints.
+
+## API Updates
+
+```javascript
+// Before v2.4.0
+const response = await fetch('/api/v1/loans/compare', {
+  body: JSON.stringify({ amount: 50000 })
+});
+
+// Now v2.4.0+
+const response = await fetch('/api/v2/loans/compare', {
+  body: JSON.stringify({ 
+    amount: 50000,
+    tenure: 12,  // New required field
+    creditScore: 750  // Optional for better matching
+  })
+});
+```
+
+</Update>
+
+<Update label="2024-08-10" description="v2.3.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Deprecated `/api/v1/credit/score` endpoint. Migrate to `/api/v2/credit/score`.
+
+## New Features
+
+- Integrated instant personal loan approvals with partner lenders.
+- Added loan against credit card offers.
+
+## Improvements
+
+- Optimized dashboard load times for `>50 million` customer views.
+
+</Update>
+
+## Upgrade Your Integration
+
+Follow these steps to apply the latest changes.
+
+<Steps>
+  <Step title="Review Changes" icon="book-open">
+    Check relevant `tags` in updates above for breaking changes.
+  </Step>
+  <Step title="Update Code" icon="code">
+    Use the provided examples to refactor API calls.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      // Updated credit score endpoint
+      const score = await fetch('/api/v2/credit/score', {
+        headers: { Authorization: `Bearer ${token}` }
+      }).then(res => res.json());
+      ```
+      ```python
+      # Updated credit score endpoint
+      import requests
+      response = requests.get(
+        '/api/v2/credit/score',
+        headers={'Authorization': f'Bearer {token}'}
+      ).json()
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Test Thoroughly" icon="test-tube">
+    Run tests on sandbox environment before production.
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Monitor for issues post-deployment.
+  </Step>
+</Steps>
+
+## Full History
+
+<Expandable title="View Older Releases" default-open="false">
+  Access complete changelog via GitHub or contact support for archives prior to v2.3.0.
+</Expandable>
+
+<Callout kind="tip">
+  Subscribe to RSS feed at `/changelog/rss` for automatic updates.
+</Callout>

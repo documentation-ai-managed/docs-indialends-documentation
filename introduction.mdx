@@ -1,0 +1,140 @@
+---
+title: Welcome to IndiaLends
+description: An overview of IndiaLends, a digital marketplace empowering users to access credit reports, financial products, and personalized lending options from multiple lenders.
+---
+
+## Overview
+
+IndiaLends is a digital marketplace that connects you with multiple lenders to access credit reports, personal loans, credit cards, and more. You can compare offers, check your credit score, and get instant approvals using advanced credit risk analytics. With over 50 million customers served, IndiaLends democratizes finance by providing transparency, competitive rates, and personalized financial products.
+
+<Callout kind="info">
+IndiaLends leverages technology to deliver fast approvals and tailored offers from trusted lenders.
+</Callout>
+
+## Key Services
+
+Explore the core services IndiaLends offers to meet your financial needs.
+
+<Columns cols={3}>
+  <Card title="Personal Loans" icon="dollar-sign" href="/docs/personal-loans">
+    Get quick personal loans with competitive interest rates starting from 10.5%.
+  </Card>
+  <Card title="Credit Cards" icon="credit-card" href="/docs/credit-cards">
+    Compare and apply for premium credit cards with cashback and rewards.
+  </Card>
+  <Card title="Credit Score Check" icon="chart-line" href="/docs/credit-score">
+    Access your free credit report and score from CIBIL or Experian.
+  </Card>
+</Columns>
+
+## Service Details
+
+Learn more about specific services across categories.
+
+<Tabs>
+  <Tab title="Loans" icon="banknote">
+    Compare personal, business, and home loans from 50+ lenders.
+    
+    Key features include instant pre-approvals and EMI calculators.
+  </Tab>
+  <Tab title="Credit Products" icon="credit-card">
+    Discover credit cards, digital gold investments, and insurance options.
+    
+    Enjoy 0% processing fees on select offers.
+  </Tab>
+  <Tab title="Reports & Analytics" icon="bar-chart-3">
+    Free credit health reports with personalized improvement tips.
+    
+    Track your score changes over time.
+  </Tab>
+</Tabs>
+
+## Benefits for You
+
+IndiaLends provides clear advantages to simplify your financial journey.
+
+| Benefit              | Description                                                                 |
+|----------------------|-----------------------------------------------------------------------------|
+| Instant Approvals    | Get decisions in `<60` seconds using AI-driven analytics.                   |
+| Competitive Rates    | Compare rates from multiple lenders to save on interest.                    |
+| Personalized Offers  | Receive offers matched to your credit profile and needs.                    |
+| Transparency         | Full disclosure of fees, terms, and lender details.                         |
+| 24/7 Access          | Apply anytime via web or mobile app.                                        |
+
+<Callout kind="success">
+Over 50 million users have accessed better financial products through IndiaLends.
+</Callout>
+
+## Get Started Quickly
+
+Follow these steps to begin using IndiaLends services.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create a free account with your mobile number and email.
+  </Step>
+  <Step title="Check Credit Score" icon="search">
+    Verify your profile and access your free CIBIL score.
+  </Step>
+  <Step title="Compare Offers" icon="list">
+    Browse personalized loan and card recommendations.
+  </Step>
+  <Step title="Apply Instantly" icon="send">
+    Submit applications with digital KYC for quick approvals.
+  </Step>
+</Steps>
+
+To integrate programmatically, use the IndiaLends API. Here's how to fetch a credit report:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.indialends.com/v1/credit/report', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      customer_id: 'CUST_123456789',
+      consent: true
+    })
+  });
+  const data = await response.json();
+  console.log(data.credit_score);
+  ```
+  ```python
+  import requests
+
+  url = 'https://api.indialends.com/v1/credit/report'
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+  }
+  payload = {
+      'customer_id': 'CUST_123456789',
+      'consent': True
+  }
+  response = requests.post(url, json=payload, headers=headers)
+  print(response.json()['credit_score'])
+  ```
+</CodeGroup>
+
+## Company Mission and Impact
+
+<Expandable title="Our Mission and Background" default-open="true">
+IndiaLends was founded to empower every Indian with accessible finance. Our vision is a transparent lending ecosystem where you make informed decisions without hidden fees.
+
+We've impacted over 50 million customers by partnering with 100+ lenders, processing billions in loans, and achieving 95% approval rates for eligible users. Our technology stack includes machine learning for risk assessment and blockchain for secure transactions.
+</Expandable>
+
+```mermaid
+graph LR
+    A[You Request Credit] --> B[IndiaLends API]
+    B --> C[Credit Check]
+    C --> D[Compare Lenders]
+    D --> E[Personalized Offers]
+    E --> F[Instant Approval]
+    F --> A
+```
+
+This process ensures you receive the best options quickly and securely.

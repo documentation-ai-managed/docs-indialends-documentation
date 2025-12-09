@@ -1,0 +1,110 @@
+---
+title: Core Concepts and Services
+description: Understand the fundamental features of IndiaLends, including loan comparisons, credit cards, and digital gold investments.
+---
+
+## Overview
+
+IndiaLends provides a digital platform where you discover personalized financial products like personal loans, credit cards, and digital gold. You access credit reports, compare offers from multiple lenders, and receive instant approvals based on credit risk analytics. This page covers the core concepts to help you navigate services effectively.
+
+## Core Services
+
+Explore the main offerings through these feature cards.
+
+<Columns cols={3}>
+  <Card title="Personal Loans" icon="dollar-sign" href="/docs/loans">
+    Get instant approvals for personal loans with competitive rates from top lenders.
+  </Card>
+  <Card title="Credit Cards" icon="credit-card" href="/docs/cards">
+    Discover and apply for credit cards tailored to your spending habits.
+  </Card>
+  <Card title="Digital Gold" icon="gold" href="/docs/gold">
+    Invest in digital gold with secure, low-fee transactions.
+  </Card>
+</Columns>
+
+## Personal Loans and Approvals
+
+You start by checking eligibility for personal loans up to `{INR} 10 lakhs`. The platform uses your credit score and income data for instant decisions.
+
+<Steps>
+  <Step title="Check Eligibility" icon="search">
+    Enter basic details like PAN and mobile number.
+  </Step>
+  <Step title="View Offers" icon="list">
+    Compare loans from banks like HDFC and ICICI.
+  </Step>
+  <Step title="Apply Instantly" icon="check-circle">
+    Upload documents for approval in minutes.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Approvals happen in under 2 minutes for eligible users with CIBIL scores `{> 700}`.
+</Callout>
+
+## Credit Score Checks
+
+Access your free credit score and report anytime. Integrate via API for seamless checks.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.indialends.com/v1/credit/score', {
+    headers: { 'Authorization': 'Bearer YOUR_API_TOKEN' }
+  });
+  const data = await response.json();
+  console.log(data.score); // e.g., 750
+  ```
+  ```python
+  import requests
+  response = requests.get(
+    'https://api.indialends.com/v1/credit/score',
+    headers={'Authorization': 'Bearer YOUR_API_TOKEN'}
+  )
+  print(response.json()['score'])  # e.g., 750
+  ```
+</CodeGroup>
+
+## Loan Comparison Tools
+
+Compare loans side-by-side using filters for interest rates, tenure, and EMI.
+
+<Tabs>
+  <Tab title="Personal Loan Comparison" icon="bar-chart">
+    
+| Lender   | Interest Rate | Max Amount | Tenure (months) |
+|----------|---------------|------------|-----------------|
+| HDFC     | `{9.5% - 12%}`| `{INR 20L}`| 12-60          |
+| ICICI    | `{10.2% - 13%}`| `{INR 15L}`| 6-48           |
+| SBI      | `{10.5% - 14%}`| `{INR 25L}`| 12-84          |
+
+  </Tab>
+  <Tab title="Home Loan Comparison" icon="home">
+    
+| Lender   | Interest Rate | Max Amount | Processing Fee |
+|----------|---------------|------------|----------------|
+| Axis     | `{8.75% - 10%}`| `{INR 5Cr}`| `{0.5%}`      |
+| Kotak    | `{8.9% - 10.5%}`| `{INR 4Cr}`| `{0.25%}`     |
+
+  </Tab>
+</Tabs>
+
+## Credit Card Discovery
+
+Browse cards by category like rewards, cashback, or travel. You filter by annual fees and benefits.
+
+<Expandable title="Popular Categories" default-open="true">
+  - **Rewards Cards**: Earn points on groceries and fuel.
+  - **Cashback Cards**: Get `{1-5%}` back on online spends.
+  - **Premium Cards**: Airport lounge access for high spenders.
+</Expandable>
+
+## Digital Gold Features
+
+Invest in 24K digital gold starting from `{INR 1}`. You buy, sell, or gift gold with real-time prices.
+
+<Callout kind="tip">
+  Digital gold is backed by physical gold stored in secure vaults.
+</Callout>
+
+This covers the essentials. Use these tools to empower your financial decisions with transparency and speed.
